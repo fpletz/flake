@@ -23,3 +23,17 @@ Personal Nix flake (flake-parts) for infra: NixOS modules, home-manager, custom 
 - nixpkgs is `nixos-unstable-small`; most inputs `follows` nixpkgs, so keep that when adding inputs.
 - Commits must follow Conventional Commits (`type(scope): subject`); enforced by a commitlint-rs commit-msg hook (`.commitlintrc.yml`), installed on `nix develop`.
 - New files must be `git add`ed (or tracked by jj) to be visible to flake evaluation.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues (`fpletz/flake`, via the `gh` CLI). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.

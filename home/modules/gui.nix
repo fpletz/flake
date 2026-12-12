@@ -67,7 +67,7 @@ in
     };
 
     stylix.targets.gtk.extraCss = ''
-      @import url("noctalia.css");
+      @import url("/home/fpletz/.config/gtk-4.0/noctalia.css");
     '';
 
     gtk = {

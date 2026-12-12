@@ -8,7 +8,7 @@ enabled = true
 order = [ "default" ]
 
     [bar.default]
-    background_opacity = 0.79999998211860657
+    background_opacity = 0.7999999821186066
     end = [
         "media",
         "notifications",
@@ -31,12 +31,13 @@ order = [ "default" ]
         "bar_3",
         "mirror",
         "power_profile",
-        "cat",
+        "cat_2",
         "temp",
         "network_rx",
         "network_tx",
         "sysmon",
-        "privacy"
+        "privacy",
+        "nix-monitor"
     ]
 
 [brightness]
@@ -99,6 +100,9 @@ enabled = true
 schema_version = 2
 widget_order = [ ]
 
+[plugin_settings."avivbintangaringga/nix-monitor"]
+branch = "nixos-unstable-small"
+
 [plugin_settings."mindnbytes/nix-status"]
 flake_dir = "/home/fpletz/src/flake"
 
@@ -117,8 +121,10 @@ enabled = [
     "yocraft/qrcode",
     "salemsayed/niri-active-workspace",
     "luochen1990/niri-ribbon",
-    "whyoolw/sharednd",
-    "dotnetrob/cat"
+    "zhangdm-520/niri-media-idle",
+    "dotnetrob/cat",
+    "noctalia/wallhaven",
+    "avivbintangaringga/nix-monitor"
 ]
 
 [shell]
@@ -188,6 +194,9 @@ max_length = 400
 [widget.mirror]
 type = "elijaharch/wl-screen-mirror:mirror"
 
+[widget.nix-monitor]
+type = "avivbintangaringga/nix-monitor:nix-monitor"
+
 [widget.privacy]
 hide_inactive = true
 
@@ -195,4 +204,4 @@ hide_inactive = true
 type = "luochen1990/niri-ribbon:ribbon"
 
 [widget.sysmon]
-stat = "disk_free"
+stat = "disk_used_pct"

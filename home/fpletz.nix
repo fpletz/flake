@@ -9,6 +9,7 @@
   imports = [
     inputs.nix-index-database.homeModules.nix-index
     inputs.stylix.homeModules.stylix
+    inputs.niri.homeModules.config
   ]
   ++ lib.filesystem.listFilesRecursive ./modules;
 

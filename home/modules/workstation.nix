@@ -192,6 +192,15 @@ in
         mesonlsp
         taplo
         llvmPackages.clang
+
+        # k8s
+        kubectl
+        kubelogin-oidc
+
+        # 🧠
+        herdr
+        herdr-core
+        herdr-desktop
       ]
       ++ (lib.optionals pkgs.stdenv.hostPlatform.isx86_64 [ pkgs.lurk ]);
 

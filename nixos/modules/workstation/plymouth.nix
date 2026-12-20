@@ -5,17 +5,34 @@
   ...
 }:
 
+let
+  cfg = config.bpletza.workstation.plymouth;
+in
 {
-  options.bpletza.workstation.plymouth = lib.mkEnableOption "bootsplash" // {
-    default = false;
+  options.bpletza.workstation.plymouth = {
+    enable = lib.mkEnableOption "bootsplash";
+    theme = lib.mkOption {
+      type = lib.types.str;
+      default = "cipherboot-neon";
+      description = "Plymouth theme name.";
+    };
+    themePackages = lib.mkOption {
+      type = lib.types.listOf lib.types.package;
+      default = [
+        (pkgs.cipherboot-plymouth.override { signature = config.networking.hostName; })
+      ];
+      defaultText = lib.literalExpression ''
+        [ (pkgs.cipherboot-plymouth.override { signature = config.networking.hostName; }) ]
+      '';
+      description = "Packages providing the Plymouth theme.";
+    };
   };
 
-  config = lib.mkIf config.bpletza.workstation.plymouth {
+  config = lib.mkIf cfg.enable {
     boot = {
       plymouth = {
         enable = true;
-        theme = "nixos-bgrt";
-        themePackages = [ pkgs.nixos-bgrt-plymouth ];
+        inherit (cfg) theme themePackages;
         font = "${pkgs.departure-mono}/share/fonts/otf/DepartureMono-Regular.otf";
       };
 

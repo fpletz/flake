@@ -32,7 +32,7 @@ in
         "libnvvm"
       ];
       config = {
-        cudaSupport = true;
+        cudaSupport = false;
       };
     };
 

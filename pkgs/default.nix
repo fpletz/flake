@@ -37,7 +37,5 @@ in
     final: prev:
     byNamePackages final
     // {
-      # FIXME: remove when https://github.com/NixOS/nixpkgs/pull/606829 is merged
-      nixd = prev.nixd.override { llvmPackages = final.llvmPackages_21; };
     };
 }

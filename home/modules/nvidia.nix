@@ -2,6 +2,7 @@
   lib,
   config,
   osConfig,
+  pkgs,
   ...
 }:
 {
@@ -14,6 +15,11 @@
     wayland.windowManager.sway = {
       extraOptions = [ "--unsupported-gpu" ];
     };
+
+    # has the NVIDIA driver libraries in its runpath, needed to load NVML
+    programs.btop.package = pkgs.btop-cuda;
+
+    home.packages = [ pkgs.nvtop ];
 
     home.sessionVariables = {
       WLR_RENDERER = "vulkan";

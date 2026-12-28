@@ -196,12 +196,6 @@
         incremental_selection.enable = true;
       };
     };
-    treesitter-refactor = {
-      enable = false; # XXX: broken
-      settings = {
-        highlight_definitions.enable = true;
-      };
-    };
     ts-autotag = {
       enable = true;
     };
